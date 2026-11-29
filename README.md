@@ -12,9 +12,8 @@ wrapped in a Liquid Glass music player and floating Polaroid memories.
 <sub><i>Dibuat untuk menghadirkan pengalaman mendengarkan lagu yang lebih personal<br>melalui animasi, efek visual, galeri foto, dan lirik yang tersinkronisasi dengan audio.</i></sub>
 </p>
 
-<!-- TODO (owner): ganti link live preview di 2 tempat — tombol ini dan baris "Live preview" di tabel Overview. -->
 <p align="center">
-<a href="https://LIVE_PREVIEW_URL"><img src="assets/readme/btn-preview.svg" width="280" alt="Live Preview"></a>
+<a href="https://thumblr-girl.vercel.app/"><img src="assets/readme/btn-preview.svg" width="280" alt="Live Preview — thumblr-girl.vercel.app"></a>
 </p>
 
 <p align="center">
@@ -51,7 +50,7 @@ Pengalamannya dibuka dengan **Liquid Glass music player** (cover, waveform, seek
 | | |
 |---|---|
 | **Song** | Thumblr Girl — Original Sound (ganti di `SONG` pada `js/synchronization.js`) |
-| **Live preview** | [LIVE_PREVIEW_URL](https://LIVE_PREVIEW_URL) |
+| **Live preview** | [thumblr-girl.vercel.app](https://thumblr-girl.vercel.app/) |
 | **Entry point** | `index.html` |
 | **Stack** | HTML5 · CSS3 · Vanilla JavaScript (ES Modules) |
 | **Build / install step** | Tidak ada (`package.json` tidak ada) |
@@ -154,7 +153,7 @@ Ini adalah proyek **static frontend**. Tidak ada `package.json` maupun konfigura
 <img src="assets/readme/h-method-a.svg" width="70%" alt="Method A — Download ZIP">
 
 
-1. Buka halaman repository GitHub proyek ini.
+1. Buka [halaman repository GitHub](https://github.com/Alifkece/thumblr-girl) proyek ini.
 2. Klik tombol **Code**, lalu pilih **Download ZIP**.
 3. Extract file ZIP yang sudah diunduh.
 4. Buka **folder root hasil extract** di Visual Studio Code (folder yang berisi `index.html`, karena path asset bersifat relatif terhadap file tersebut).
@@ -167,16 +166,14 @@ Ini adalah proyek **static frontend**. Tidak ada `package.json` maupun konfigura
 <img src="assets/readme/h-method-b.svg" width="70%" alt="Method B — Git Clone">
 
 
-<!-- TODO (owner): ganti YOUR_REPOSITORY_URL dan YOUR_REPOSITORY_FOLDER dengan nilai repository yang sebenarnya. -->
-
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Alifkece/thumblr-girl.git
 ```
 
 Masuk ke folder hasil clone:
 
 ```bash
-cd YOUR_REPOSITORY_FOLDER
+cd thumblr-girl
 ```
 
 Buka di VS Code:
