@@ -32,6 +32,7 @@ wrapped in a Liquid Glass music player and floating Polaroid memories.
 <a href="#key-features"><img src="assets/readme/nav-key-features.svg" height="32" alt="Features"></a>
 <a href="#how-it-works"><img src="assets/readme/nav-how-it-works.svg" height="32" alt="How It Works"></a>
 <a href="#installation"><img src="assets/readme/nav-installation.svg" height="32" alt="Installation"></a>
+<a href="#mobile-guide"><img src="assets/readme/nav-mobile-guide.svg" height="32" alt="Mobile"></a>
 <a href="#sync-configuration"><img src="assets/readme/nav-sync-configuration.svg" height="32" alt="Configuration"></a>
 <a href="#customization-guide"><img src="assets/readme/nav-customization-guide.svg" height="32" alt="Customization"></a>
 </p>
@@ -203,6 +204,41 @@ Lanjutkan dengan langkah 5–8 pada Method A.
 
 > [!NOTE]
 > Tap-sync mencatat satu timestamp per baris `TIMELINE`. Setelah semua baris selesai ditekan, hasilnya dicetak di console dan disalin ke clipboard, siap ditempel menggantikan nilai `t` di `TIMELINE`.
+
+<p align="center"><img src="assets/readme/divider.svg" width="100%" alt=""></p>
+
+<a name="mobile-guide"></a>
+<img src="assets/readme/h-mobile-guide.svg" width="100%" alt="Mobile Guide">
+
+Website ini dirancang responsif, jadi bisa langsung dinikmati di HP lewat browser — tanpa install aplikasi.
+
+**Cara pakai di HP:**
+
+1. Buka [thumblr-girl.vercel.app](https://thumblr-girl.vercel.app/) di browser HP (Chrome atau Safari).
+2. Naikkan **volume media** HP kamu.
+3. Ketuk tombol **play** di player kaca. Di Android dan iPad halaman otomatis masuk ke **mode layar penuh**, lalu lirik mulai diketik.
+4. Ketuk layar kapan saja untuk memunculkan **dock** kontrol (pause/play, restart, seek bar, volume, dan tombol kembali). Dock menghilang sendiri saat idle.
+5. Di akhir lagu, ketuk **putar lagi** untuk mengulang atau **player** untuk kembali ke kartu player.
+
+| Aksi di HP | Fungsi |
+|---|---|
+| Ketuk **play** | Memulai lagu dan membuka scene lirik. |
+| Ketuk layar | Memunculkan dock kontrol. |
+| Geser **seek bar** | Pindah ke bagian lagu mana pun. |
+| Ketuk **tombol kembali** | Kembali ke player dan keluar dari mode layar penuh. |
+| Putar HP | Portrait menampilkan galeri sebagai **film strip** di bawah lirik; landscape memakai tampilan foto melayang seperti desktop. |
+
+> [!NOTE]
+> **iPhone (Safari)** tidak mendukung Fullscreen API untuk halaman web biasa, jadi scene tampil memenuhi layar tanpa mode layar penuh sungguhan. Slider volume juga disembunyikan di iPhone; gunakan tombol volume fisik.
+
+**Mencoba dari laptop ke HP (saat development):**
+
+1. Pastikan laptop dan HP terhubung ke **Wi-Fi yang sama**.
+2. Jalankan proyek dengan **Live Server** di VS Code.
+3. Di HP, buka `http://IP-LAPTOP:PORT/` — misalnya `http://192.168.1.10:5500/`. Port Live Server tampil di status bar VS Code, dan IP laptop bisa dicek dengan `ipconfig` (Windows) atau `ifconfig` / `ip a` (macOS / Linux).
+4. Jika halaman tidak terbuka, izinkan koneksi masuk pada port tersebut di firewall laptop.
+
+**Kalau audio tidak berbunyi:** ketuk tombol play sekali lagi (browser membatasi autoplay), lalu cek volume media dan pastikan HP tidak dalam mode senyap.
 
 <p align="center"><img src="assets/readme/divider.svg" width="100%" alt=""></p>
 
