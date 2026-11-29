@@ -1,0 +1,189 @@
+/* lyrics.css — scene lirik sinematik (editor virtual miring + HUD) */
+@property --mood { syntax: "<color>"; inherits: true; initial-value: #ffc24a; }
+@property --mr { syntax: "<number>"; inherits: true; initial-value: 255; }
+@property --mg { syntax: "<number>"; inherits: true; initial-value: 170; }
+@property --mb { syntax: "<number>"; inherits: true; initial-value: 60; }
+
+#scene {
+  --fs: clamp(19px, 5.9vw, 30px);
+  --lh: calc(var(--fs) * 2.45);
+  --mood: #ffc24a; --mr: 255; --mg: 170; --mb: 60;
+  --m: var(--mr), var(--mg), var(--mb);
+  position: fixed; inset: 0; z-index: 10; overflow: hidden;
+  background: #07040f;
+  transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1), transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), filter 1.3s ease,
+              --mood 0.9s ease, --mr 0.9s ease, --mg 0.9s ease, --mb 0.9s ease;
+}
+@media (orientation: landscape) and (min-width: 700px) {
+  #scene { --fs: clamp(24px, 2.8vw, 46px); --lh: calc(var(--fs) * 2.3); }
+}
+#scene.is-off { opacity: 0; transform: scale(1.06); filter: blur(14px); visibility: hidden; pointer-events: none; transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease, visibility 0s 0.9s; }
+
+#sceneBg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(70% 38% at 50% 104%, rgba(var(--m), 0.34), transparent 72%),
+    radial-gradient(55% 30% at 20% 62%, rgba(255, 60, 190, 0.1), transparent 70%),
+    radial-gradient(60% 34% at 85% 80%, rgba(80, 90, 255, 0.14), transparent 70%),
+    radial-gradient(90% 46% at 50% 0%, rgba(120, 50, 190, 0.34), transparent 72%),
+    linear-gradient(180deg, #06030f 0%, #120829 52%, #1b0b33 100%);
+}
+
+#stage { position: absolute; inset: 0; perspective: 1100px; overflow: hidden; }
+#tilt { position: absolute; inset: 0; transform-origin: 30% 52%; will-change: transform; }
+
+#band {
+  position: absolute; left: -20%; right: -20%; top: calc(52% - var(--lh) / 2); height: var(--lh);
+  background: linear-gradient(90deg, transparent, rgba(var(--m), 0.12) 14%, rgba(var(--m), 0.12) 86%, transparent);
+  border-top: 1px solid rgba(var(--m), 0.1); border-bottom: 1px solid rgba(var(--m), 0.1);
+}
+#lines { position: absolute; left: 7vw; top: calc(52% - var(--lh) / 2); will-change: transform; }
+
+#tab {
+  position: absolute; left: 2.8em; top: calc(var(--lh) * -2.1);
+  display: flex; align-items: center; gap: 0.7em; white-space: nowrap;
+  font: 600 calc(var(--fs) * 0.46) var(--mono); padding: 0.75em 1.3em;
+  background: rgba(30, 16, 52, 0.9); color: #fff; border-bottom: 2px solid var(--mood);
+  box-shadow: 0 0 calc(var(--fs) * 0.8) rgba(var(--m), 0.35); border-radius: 4px 4px 0 0;
+}
+#tab .dot { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--mood); }
+#tab .x { opacity: 0.5; }
+
+/* ---------- baris ---------- */
+.row {
+  position: relative; display: flex; align-items: center; height: var(--lh);
+  font-size: var(--fs); white-space: pre; will-change: opacity, filter;
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+.ln { flex: none; width: 2.6em; padding-right: 1.3em; text-align: right; font: 400 0.5em var(--mono); color: rgba(255, 255, 255, 0.3); }
+/* baris style "code" juga punya class .code -> pastikan tetap baris flex sendiri (bukan inline-block),
+   kalau tidak dua baris kode berturut-turut ("and.deny..." lalu "never.knew...") jatuh di satu baris */
+.row.code { display: flex; }
+.code {
+  display: inline-block; position: relative; font-weight: 800; letter-spacing: -0.01em; color: #fff;
+  text-shadow: 0 0 0.45em rgba(255, 255, 255, 0.28), 0.04em 0 rgba(255, 70, 190, 0.28), -0.04em 0 rgba(70, 200, 255, 0.24);
+}
+.row.comment .code { font: italic 700 1.06em var(--serif); color: #fff1e8; letter-spacing: 0; }
+.row.comment .cm { color: #fff1e8; }
+.id, .fn { color: #fff; }
+.dot { color: rgba(255, 255, 255, 0.5); }
+.str { color: #ffe08a; }
+.pu { color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- dekorasi kata ---------- */
+.circ { position: relative; display: inline-block; }
+.circ::after {
+  content: ""; position: absolute; inset: -0.2em -0.42em; border: 0.075em solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%; transform: rotate(-3deg); box-shadow: 0 0 0.5em rgba(255, 255, 255, 0.35);
+  animation: circIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* Additive, out-of-flow ornament: the approved .circ::after is unchanged. */
+:root {
+  --lyric-heart-stroke: oklch(0.65 0.24 20);
+  --lyric-heart-glow: oklch(0.7 0.2 12 / 0.45);
+}
+.lyric-heart {
+  position: absolute; width: 0.8em; height: 0.74em;
+  right: -0.58em; top: -0.94em;
+  overflow: visible; pointer-events: none; transform: rotate(12deg);
+  filter: drop-shadow(0 0 0.1em var(--lyric-heart-glow));
+}
+.lyric-heart path {
+  stroke: var(--lyric-heart-stroke); stroke-width: 2.6;
+  stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 100; stroke-dashoffset: 100;
+  animation: heartDraw 720ms cubic-bezier(0.32, 0.08, 0.25, 1) both paused;
+}
+@keyframes heartDraw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .lyric-heart path { animation: none; stroke-dashoffset: 0; }
+}
+
+.err { text-decoration: underline wavy #ff4d6d; text-decoration-thickness: 0.07em; text-underline-offset: 0.2em; }
+
+/* ---------- kursor + autocomplete ---------- */
+.cur {
+  position: relative; display: inline-block; width: 0.56em; height: 1.2em; margin-left: 0.1em; vertical-align: middle;
+  background: var(--mood); box-shadow: 0 0 0.5em var(--mood), 0 0 1.3em rgba(var(--m), 0.65);
+}
+.ac {
+  position: absolute; left: -2em; top: 1.7em; z-index: 5; min-width: 10em; padding: 0.15em 0;
+  font: 600 0.4em var(--mono); text-shadow: none; letter-spacing: 0;
+  background: rgba(18, 9, 34, 0.94); border: 1px solid rgba(var(--m), 0.7); box-shadow: 0 0.5em 1.4em rgba(0, 0, 0, 0.5);
+}
+.ac .it { display: flex; gap: 0.9em; padding: 0.45em 1em; color: #e9dcff; font-weight: 600; }
+.ac .sel { background: rgba(var(--m), 0.28); color: #fff; }
+.ac i { font-style: normal; opacity: 0.55; font-size: 0.85em; }
+
+/* ---------- overlay film ---------- */
+#fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#scan { position: absolute; inset: 0; pointer-events: none; opacity: 0.4; mix-blend-mode: multiply;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px); }
+#grain { position: absolute; inset: -50%; pointer-events: none; opacity: 0.08; animation: grain 0.9s steps(6) infinite;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 48%, transparent 52%, rgba(3, 1, 10, 0.7) 100%); }
+
+/* ---------- command pill ---------- */
+#pill {
+  position: absolute; left: max(14px, env(safe-area-inset-left)); right: max(14px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; height: 44px;
+  display: flex; align-items: center; gap: 12px; padding: 0 12px 0 14px; border-radius: 15px;
+  font: 600 clamp(11px, 3vw, 13px) var(--mono); color: #fff;
+  background: rgba(14, 7, 26, 0.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1.5px solid var(--mood); box-shadow: 0 0 22px rgba(var(--m), 0.38), inset 0 0 14px rgba(var(--m), 0.12);
+}
+#pill .pdot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--mood); box-shadow: 0 0 10px var(--mood); }
+#pillText { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#pillNum { flex: none; min-width: 2.2em; padding: 0.25em 0.7em; text-align: center; font-size: 0.95em; color: #fff;
+  border: 1px solid var(--mood); border-radius: 9px; background: rgba(var(--m), 0.2); }
+
+/* ---------- dock kontrol ---------- */
+#dock {
+  position: absolute; z-index: 20; left: 50%; top: max(12px, env(safe-area-inset-top)); transform: translateX(-50%);
+  width: min(94vw, 620px); height: 50px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05)), rgba(18, 9, 34, 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 220, 250, 0.3);
+  box-shadow: 0 14px 40px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 30px rgba(var(--m), 0.16);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#scene.dock-idle #dock { opacity: 0; transform: translate(-50%, -10px); pointer-events: none; }
+.dk-btn { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; transition: background 0.2s, transform 0.2s; }
+.dk-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.dk-btn:active { transform: scale(0.9); }
+.dk-btn svg { width: 19px; height: 19px; fill: #ffeaf8; }
+.dk-play { background: linear-gradient(160deg, rgba(255, 190, 240, 0.55), rgba(190, 100, 255, 0.45)); border: 1px solid rgba(255, 235, 252, 0.6); }
+.dk-play .i-pause { display: none; }
+.dk-play.is-playing .i-play { display: none; }
+.dk-play.is-playing .i-pause { display: block; }
+.dk-time { flex: none; font: 600 11px var(--mono); color: #e9cfee; font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: center; }
+#dock .seek { position: relative; flex: 1; min-width: 40px; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.2); }
+#dock .seek::before { content: ""; position: absolute; inset: -16px 0; }
+#dock .seek-fill { height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, #ff6ad0, #ffd0f2); box-shadow: 0 0 12px rgba(255, 110, 210, 0.8); position: relative; }
+#dock .seek-fill::after { content: ""; position: absolute; right: -5px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #ff9be4; }
+.vol-wrap { display: flex; align-items: center; flex: none; }
+@media (max-width: 520px) {
+  #dock { gap: 3px; padding: 0 6px; }
+  #dock .vol { display: none; }
+  .dk-time { font-size: 10px; min-width: 2.3em; }
+}
+
+/* ---------- ending ---------- */
+.is-ending #stage { filter: blur(10px) saturate(0.5); opacity: 0.25; transition: filter 1.6s ease, opacity 1.6s ease; }
+.is-ending #band { opacity: 0; transition: opacity 1s; }
+#endCard { position: absolute; inset: 0; z-index: 15; display: grid; place-content: center; justify-items: center; gap: 22px; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity 1.4s ease; background: radial-gradient(60% 50% at 50% 50%, rgba(10, 4, 22, 0.55), transparent 80%); }
+.show-end #endCard { opacity: 1; pointer-events: auto; }
+.end-title { margin: 0; font: italic 700 clamp(30px, 8vw, 54px) var(--serif); color: #fff1f8; text-shadow: 0 0 28px rgba(255, 110, 210, 0.7); }
+.end-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.glass-btn { padding: 13px 24px; border-radius: 999px; font: 600 13px var(--mono); letter-spacing: 0.06em; color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.07)); border: 1px solid rgba(255, 225, 250, 0.45);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 110, 210, 0.3);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s; }
+.glass-btn:hover { transform: translateY(-2px) scale(1.04); }
+.glass-btn:active { transform: scale(0.96); }
+.glass-btn.ghost { background: rgba(255, 255, 255, 0.05); }
+
+/* scene pause: redupkan sedikit */
+#scene.is-paused #stage { filter: saturate(0.85) brightness(0.9); transition: filter 0.4s; }
