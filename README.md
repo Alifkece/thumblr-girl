@@ -33,6 +33,7 @@ wrapped in a Liquid Glass music player and floating Polaroid memories.
 <a href="#how-it-works"><img src="assets/readme/nav-how-it-works.svg" height="32" alt="How It Works"></a>
 <a href="#installation"><img src="assets/readme/nav-installation.svg" height="32" alt="Installation"></a>
 <a href="#mobile-guide"><img src="assets/readme/nav-mobile-guide.svg" height="32" alt="Mobile"></a>
+<a href="#hosting-guide"><img src="assets/readme/nav-hosting-guide.svg" height="32" alt="Hosting"></a>
 <a href="#sync-configuration"><img src="assets/readme/nav-sync-configuration.svg" height="32" alt="Configuration"></a>
 <a href="#customization-guide"><img src="assets/readme/nav-customization-guide.svg" height="32" alt="Customization"></a>
 </p>
@@ -242,6 +243,79 @@ Website ini dirancang responsif, jadi bisa langsung dinikmati di HP lewat browse
 
 <p align="center"><img src="assets/readme/divider.svg" width="100%" alt=""></p>
 
+<a name="hosting-guide"></a>
+<img src="assets/readme/h-hosting-guide.svg" width="100%" alt="Hosting Guide">
+
+Karena ini situs statis (tanpa build), kamu bisa mem-publish-nya gratis lewat **GitHub** (menyimpan kode) dan **Vercel** (hosting dengan link `.vercel.app`). Alternatifnya, **GitHub Pages**.
+
+> [!IMPORTANT]
+> Pastikan `index.html` berada di **root repository** (sejajar dengan folder `css/`, `js/`, dan `assets/`), bukan di dalam folder lain. Kalau hasil extract ZIP punya folder bertingkat, upload isi folder yang berisi `index.html`.
+
+<img src="assets/readme/h-hosting-github.svg" width="70%" alt="Langkah 1 — Upload ke GitHub">
+
+
+**Cara A — lewat browser (paling mudah):**
+
+1. Login ke [github.com](https://github.com), klik tombol **+** di pojok kanan atas, lalu **New repository**.
+2. Isi nama repository (misalnya `thumblr-girl`), pilih **Public**, lalu klik **Create repository**.
+3. Klik **uploading an existing file**, lalu **drag & drop seluruh isi folder proyek** (`index.html`, `css/`, `js/`, `assets/`, dan `README.md`).
+4. Tunggu upload selesai, tulis pesan commit (misalnya `first commit`), lalu klik **Commit changes**.
+
+**Cara B — lewat Git:**
+
+```bash
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/Alifkece/thumblr-girl.git
+git push -u origin main
+```
+
+<img src="assets/readme/h-hosting-vercel.svg" width="70%" alt="Langkah 2 — Deploy ke Vercel">
+
+
+1. Buka [vercel.com](https://vercel.com) lalu **Sign Up** dengan akun GitHub.
+2. Klik **Add New…** → **Project**.
+3. Pada **Import Git Repository**, pilih repository `thumblr-girl`. Jika belum muncul, klik **Adjust GitHub App Permissions** dan izinkan akses ke repository tersebut.
+4. Di halaman konfigurasi, biarkan **Framework Preset** di **Other**. Kosongkan **Build Command** dan **Output Directory**, dan biarkan **Root Directory** di `./`.
+5. Klik **Deploy** dan tunggu sekitar satu menit.
+6. Selesai! Kamu mendapat link seperti `https://nama-project.vercel.app`. Untuk mengganti nama atau menambah domain sendiri, buka **Settings** → **Domains** di project Vercel.
+
+Setiap kali kamu **push** perubahan ke branch `main`, Vercel otomatis men-deploy ulang.
+
+<img src="assets/readme/h-hosting-pages.svg" width="70%" alt="Alternatif — GitHub Pages">
+
+
+1. Buka repository di GitHub, lalu **Settings** → **Pages**.
+2. Pada **Build and deployment**, pilih **Source: Deploy from a branch**.
+3. Pilih **Branch: `main`** dan folder **`/ (root)`**, lalu klik **Save**.
+4. Tunggu satu sampai dua menit. Link situs akan tampil di bagian atas halaman Pages, dengan format `https://USERNAME.github.io/NAMA-REPO/`.
+
+**Memperbarui situs setelah ada perubahan:**
+
+- **Lewat browser:** buka repository → **Add file** → **Upload files**, timpa file yang berubah, lalu **Commit changes**.
+- **Lewat Git:**
+
+```bash
+git add .
+git commit -m "update"
+git push
+```
+
+Vercel atau GitHub Pages akan memperbarui situs secara otomatis setelah push.
+
+**Kalau ada masalah:**
+
+| Masalah | Solusi |
+|---|---|
+| Muncul **404** atau halaman kosong | `index.html` belum ada di root repository. Pindahkan file ke root, atau atur **Root Directory** di Vercel ke folder yang benar. |
+| Foto, audio, atau cover tidak muncul | Hosting membedakan **huruf besar/kecil**. Pastikan nama file sama persis dengan yang ada di kode (misalnya `photo-01.jpg`, bukan `Photo-01.JPG`). |
+| Perubahan belum terlihat | Tunggu deploy selesai, lalu **hard refresh** (`Ctrl + Shift + R`). |
+| Gagal deploy di Vercel | Buka tab **Deployments**, klik deploy yang gagal, dan baca log-nya. Pastikan Build Command dikosongkan. |
+
+<p align="center"><img src="assets/readme/divider.svg" width="100%" alt=""></p>
+
 <a name="project-structure"></a>
 <img src="assets/readme/h-project-structure.svg" width="100%" alt="Project Structure">
 
@@ -352,7 +426,27 @@ Galeri berisi **10 foto** yang dikonfigurasi di array `PHOTOS` pada `js/gallery.
 | **Desktop / tablet** (lebar ≥ 700px) | Foto melayang dari bawah ke atas di sisi kiri atau kanan area lirik, dengan rotasi dan ayunan halus. |
 | **HP** (lebar < 700px) | Foto menjadi **film strip** di bawah lirik: bergeser horizontal dari kanan ke kiri dengan lubang film yang ikut bergerak. |
 
-**Mengganti foto** — timpa file di `assets/images/gallery/` dengan nama yang sama (`photo-01.jpg` … `photo-10.jpg`). Tidak perlu mengubah kode. Rasio foto dipertahankan (potret, lanskap, atau persegi), jadi tidak perlu di-crop; saran sisi terpanjang sekitar 1000–1600 px agar file tetap ringan. Untuk ekstensi lain (misalnya `.png` atau `.webp`), ubah nilai `src` pada `PHOTOS`.
+**Tutorial: mengganti foto**
+
+1. Siapkan foto kamu. Format apa pun boleh (potret, lanskap, atau persegi) dan **tidak perlu di-crop** — rasio aslinya dipertahankan. Saran sisi terpanjang sekitar **1000–1600 px** agar file tetap ringan.
+2. Ubah nama file jadi `photo-01.jpg`, `photo-02.jpg`, … sampai `photo-10.jpg`. Urutan nomor = urutan foto muncul mengikuti lagu.
+3. Buka folder `assets/images/gallery/` di proyek, lalu **timpa** file lama dengan file baru yang namanya sama. Tidak ada kode yang perlu diubah.
+4. Jalankan ulang Live Server dan muat ulang halaman dengan **hard refresh** (`Ctrl + Shift + R`, atau `Cmd + Shift + R` di macOS) supaya browser tidak memakai foto lama dari cache.
+5. Tekan play dan cek hasilnya. Foto pertama muncul di sekitar detik ke-2.
+
+**Kalau foto bukan `.jpg`** (misalnya `.png` atau `.webp`): buka `js/gallery.js`, cari array `PHOTOS` di bagian atas, lalu ubah nilai `src` pada foto yang bersangkutan.
+
+```js
+{ src: "assets/images/gallery/photo-01.png", at: 1.6, /* ... */ },
+```
+
+**Mengganti tulisan di bawah foto** — ubah `caption` pada foto yang bersangkutan di `PHOTOS`. Isi `""` jika ingin foto tanpa tulisan.
+
+**Memakai kurang dari 10 foto** — cukup hapus file fotonya; foto yang tidak ditemukan otomatis disembunyikan dan tidak membuat error. Untuk hasil yang rapi, hapus juga baris foto tersebut dari `PHOTOS`.
+
+**Menambah foto** — tambahkan satu baris baru di `PHOTOS` dengan `src` ke foto barumu dan `at` (detik lagu saat foto mulai muncul) yang berbeda dari foto lain.
+
+**Sudah di-deploy lewat GitHub + Vercel?** Commit dan push foto barumu ke repository. Jika Vercel terhubung ke repo tersebut, situs akan otomatis dideploy ulang dengan foto yang baru.
 
 | Field `PHOTOS` | Arti |
 |---|---|
